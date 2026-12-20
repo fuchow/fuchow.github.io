@@ -105,6 +105,9 @@ main a:hover { text-decoration-color: currentColor; }
 }
 .section-title h2 { margin: 0; color: var(--navy); font: 700 24px/1.35 var(--serif); letter-spacing: .04em; }
 .section-title span { color: var(--muted); font: italic 400 14px/1 Georgia, serif; letter-spacing: .03em; }
+.edition-note { margin: 0 0 16px; line-height: 1.8; font-size: .9375rem; }
+.edition-note strong { color: var(--accent); }
+.edition-note a { display: inline-block; font-size: .875rem; }
 
 .notice-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .notice-list li { display: grid; grid-template-columns: 70px 1fr; border-bottom: 1px solid var(--rule); }
@@ -216,9 +219,10 @@ footer div { display: flex; flex-wrap: wrap; gap: 20px; }
 <a href="files/recitations/final/handout.pdf?v=5f7db740f0d4#page=27" aria-label="十年真题解答">十年真题解答</a></div>
   </section>
       <section class="content-section" id="schedule" aria-labelledby="schedule-heading">
-        <div class="section-title"><h2 id="schedule-heading">课程内容与作业</h2><span lang="en">Weekly assignments</span></div>
+        <div class="section-title"><h2 id="schedule-heading">作业内容与教材题号</h2><span lang="en">Weekly assignments</span></div>
+        <p class="edition-note">请使用<strong>《泛函分析讲义》（第二版，上册）</strong>。旧版与新版的习题编号不同，下表题号以新版为准。 <a href="https://www.pup.cn/bookDetail?name=%25E6%25B3%259B%25E5%2587%25BD%25E5%2588%2586%25E6%259E%2590%25E8%25AE%25B2%25E4%25B9%2589%28%25E7%25AC%25AC%25E4%25BA%258C%25E7%2589%2588%29%25EF%25BC%2588%25E4%25B8%258A%25EF%25BC%2589&amp;id=b41cf5beffd64ca1919afb0b70f3be60">北京大学出版社 · 书目详情</a></p>
         <table aria-label="每周作业解答">
-          <thead><tr><th>周次</th><th>主题与教材题号</th><th>作业 PDF</th></tr></thead>
+          <thead><tr><th>周次</th><th>作业主题与题号</th><th>作业 PDF</th></tr></thead>
           <tbody><tr>
       <th scope="row">第 1 周</th>
       <td>压缩映射原理、度量空间的完备化与列紧性<small class="exercises">1.1.2、1.1.7、1.2.1、1.2.4、1.3.6</small></td>
@@ -310,11 +314,11 @@ footer div { display: flex; flex-wrap: wrap; gap: 20px; }
           <div><dt>上课地点</dt><dd>2506</dd></div>
           <div><dt>课程助教</dt><dd>周芾</dd></div>
           <div><dt>联系邮箱</dt><dd><a href="mailto:zf010309@mail.ustc.edu.cn">zf010309@mail.ustc.edu.cn</a></dd></div>
-          <div><dt>课程教材</dt><dd>泛函分析讲义(张恭庆, 林源渠)</dd></div></dl>
+          <div><dt>课程教材</dt><dd>张恭庆、林源渠编著，《泛函分析讲义》（第二版，上册），北京大学出版社，2021 年。ISBN 978-7-301-30964-3</dd></div></dl>
       </section>
       <section class="content-section" id="announcements" aria-labelledby="announcements-heading">
         <div class="section-title"><h2 id="announcements-heading">课程公告</h2><span lang="en">Announcements</span></div>
-        <ol class="notice-list">          <li class="important"><time datetime="2026-12-20">12/20</time><p>已补齐第 1–12 周作业资料、三次习题课讲义和期末复习讲义。</p></li>
+        <ol class="notice-list">          <li class="important"><time datetime="2026-12-20">12/20</time><p>答案与讲义已更新至最新版本</p></li>
           <li><time datetime="2026-07-19">07/19</time><p>课程主页已建立。</p></li>
           <li><span>说明</span><p>如发现讲义或解答中的笔误，欢迎通过 QQ 或邮件联系助教。</p></li></ol>
       </section>
