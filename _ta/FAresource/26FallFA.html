@@ -15,7 +15,7 @@
   --page: #f5f4f0;
   --paper: #fff;
   --ink: #24272a;
-  --muted: #697177;
+  --muted: #58646b;
   --navy: #163e59;
   --navy-soft: #edf2f5;
   --accent: #a4473f;
@@ -32,7 +32,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.75;
 }
 a { color: var(--navy); text-decoration: none; }
@@ -54,11 +54,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   padding-bottom: 12px;
   border-bottom: 1px solid var(--navy);
   color: var(--muted);
-  font-size: 11px;
+  font-size: .8125rem;
   letter-spacing: .04em;
 }
 .title-block { padding: 35px 0 29px; text-align: center; }
-.title-block p { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .08em; }
+.title-block p { margin: 0 0 6px; color: var(--accent); font-size: .875rem; font-weight: 650; letter-spacing: .08em; }
 .title-block h1 { margin: 0; color: var(--navy); font: 700 clamp(34px, 5vw, 48px)/1.2 var(--serif); letter-spacing: .08em; }
 .title-block div { margin-top: 7px; color: var(--muted); font: italic 400 19px/1.4 Georgia, serif; letter-spacing: .04em; }
 .masthead nav {
@@ -69,20 +69,30 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   padding: 12px 6px;
   border-top: 3px double var(--rule-dark);
   border-bottom: 1px solid var(--rule);
-  font-size: 13px;
+  font-size: .875rem;
 }
 .masthead nav a { padding: 2px 17px; border-right: 1px solid var(--rule); }
 .masthead nav a:last-child { border-right: 0; }
 
 main { padding: 0 44px 34px; }
-.intro {
-  margin: 30px 0 8px;
+.review {
+  margin-top: 26px;
   padding: 18px 22px;
-  border-left: 3px solid var(--navy);
+  border-left: 3px solid var(--accent);
   background: var(--navy-soft);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.intro p { margin: 0; }
-.intro-note { margin-top: 4px !important; color: var(--muted); font-size: 12px; }
+.review h2 { margin: 0; font: 700 1.28rem/1.5 var(--serif); }
+.review small { color: var(--accent); font: 600 .8125rem var(--sans); }
+.review div { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9375rem; }
+main a { text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #90a6b4; }
+main a:hover { text-decoration-color: currentColor; }
+.review h2 a { text-decoration: none; }
+.review h2 a:hover { text-decoration: underline; }
 
 .content-section { padding-top: 38px; scroll-margin-top: 16px; }
 .section-title {
@@ -94,53 +104,34 @@ main { padding: 0 44px 34px; }
   border-bottom: 2px solid var(--navy);
 }
 .section-title h2 { margin: 0; color: var(--navy); font: 700 24px/1.35 var(--serif); letter-spacing: .04em; }
-.section-title span { color: var(--muted); font: italic 400 12px/1 Georgia, serif; letter-spacing: .03em; }
+.section-title span { color: var(--muted); font: italic 400 14px/1 Georgia, serif; letter-spacing: .03em; }
 
 .notice-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .notice-list li { display: grid; grid-template-columns: 70px 1fr; border-bottom: 1px solid var(--rule); }
-.notice-list time { padding: 12px 12px 12px 0; color: var(--muted); font: 600 12px/1.7 var(--sans); }
+.notice-list li > :first-child { padding: 12px 12px 12px 0; color: var(--muted); font: 600 14px/1.7 var(--sans); }
 .notice-list p { margin: 0; padding: 12px 0; }
 .notice-list .important time { color: var(--accent); }
 .notice-list .important p { font-weight: 600; }
 
-.info-grid { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.info-grid > div { min-height: 56px; display: grid; grid-template-columns: 115px 1fr; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.info-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.info-grid > div { min-height: 56px; display: grid; grid-template-columns: 115px minmax(0, 1fr); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .info-grid dt { padding: 14px 16px; background: #f7f7f5; color: #4c5459; font-weight: 650; }
 .info-grid dd { margin: 0; padding: 14px 16px; }
 
-.prose-note, .section-copy { color: #4f575c; font-size: 13px; }
-.prose-note { margin-bottom: 16px; padding: 11px 14px; background: #faf9f6; border: 1px solid var(--rule); }
-.prose-note p { margin: 0; }
-.prose-note p + p { margin-top: 3px; }
-.section-copy { margin: -4px 0 16px; }
-
-.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--rule-dark); }
-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 10px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); vertical-align: middle; }
-th:last-child, td:last-child { border-right: 0; }
-tbody tr:last-child td { border-bottom: 0; }
-thead th { background: var(--navy); color: white; font-weight: 600; text-align: center; }
-tbody td:first-child, tbody td:nth-last-child(-n+3) { text-align: center; white-space: nowrap; }
-tbody tr:nth-child(even) { background: #fafafa; }
-tbody tr:hover { background: var(--navy-soft); }
-
-.resource-list { border-top: 1px solid var(--rule); }
-.resource-empty { margin: 0; padding: 18px 4px; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
-.resource-list > a {
-  display: grid;
-  grid-template-columns: 54px 1fr 28px;
-  gap: 16px;
-  align-items: center;
-  padding: 16px 4px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-}
-.resource-list > a:hover { background: #faf9f6; color: var(--navy); }
-.resource-no { color: var(--accent); font: 600 12px/1 var(--sans); }
-.resource-list strong, .resource-list small { display: block; }
-.resource-list strong { font: 650 16px/1.4 var(--serif); }
-.resource-list small { margin-top: 2px; color: var(--muted); font-size: 12px; }
-.external { color: var(--navy); font-size: 16px; }
+table { width: 100%; border-collapse: collapse; line-height: 1.6; }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--rule); }
+thead th { background: var(--navy); color: white; font-weight: 600; font-size: .9rem; }
+tbody th { color: var(--navy); font-size: .9375rem; font-weight: 600; }
+tr > :first-child, tr > :last-child { text-align: center; width: 7.5rem; white-space: nowrap; }
+.recitations tr > :first-child { width: 10rem; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+tbody tr:hover, tbody tr:focus-within { background: var(--navy-soft); }
+td small { display: block; color: var(--muted); font-size: .875rem; margin-top: .2rem; }
+.exercises { font-variant-numeric: tabular-nums; }
+.correction { color: var(--accent); }
+td:last-child a { font-weight: 600; padding-block: 8px; }
+td:last-child a + a { margin-left: .4em; }
+.info-grid dd { overflow-wrap: anywhere; }
 
 footer {
   min-height: 82px;
@@ -152,7 +143,7 @@ footer {
   border-top: 1px solid var(--rule);
   background: #fafafa;
   color: var(--muted);
-  font-size: 11px;
+  font-size: .8125rem;
 }
 footer p { margin: 0; }
 footer div { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -164,14 +155,39 @@ footer div { display: flex; flex-wrap: wrap; gap: 20px; }
   .university-line span { display: block; }
   .university-line span + span { margin-top: 3px; }
   .title-block { padding: 29px 0 24px; }
-  .masthead nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
-  .masthead nav a { flex: 0 0 auto; padding: 2px 13px; }
+  .masthead nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; row-gap: 8px; }
+  .masthead nav a { padding: 2px; }
+  .masthead nav a:nth-child(3n) { border: 0; }
   main { padding: 0 20px 28px; }
-  .intro { margin-top: 24px; }
+  .review { padding: 14px; gap: 6px; }
+  .review div { font-size: .875rem; gap: 6px 14px; }
+  .info-grid > div { grid-template-columns: 6rem minmax(0, 1fr); min-height: 0; }
+  .info-grid dt, .info-grid dd { padding: 10px; }
   .info-grid { grid-template-columns: 1fr; }
   .section-title { display: block; }
   .section-title span { display: block; margin-top: 3px; }
   footer { padding: 20px; align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 580px) {
+  main { padding-inline: 15px; }
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  tbody tr {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: 1fr auto;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 8px;
+    gap: 5px;
+  }
+  tbody tr > *, tbody tr > :first-child, tbody tr > :last-child, .recitations tr > :first-child {
+    text-align: left; width: auto; border: 0; padding: 0;
+  }
+  tbody td:first-of-type { grid-column: 1 / -1; grid-row: 2; }
+  tbody td:last-child { grid-column: 2; grid-row: 1; font-size: .9375rem; }
+  tbody td:last-child small { display: inline; margin-left: 8px; }
+  .exercises { overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,54 +199,129 @@ footer div { display: flex; flex-wrap: wrap; gap: 20px; }
   <div class="page" id="top">
     <header class="masthead">
       <div class="university-line"><span>中国科学技术大学 · 数学科学学院</span><span>School of Mathematical Sciences · USTC</span></div>
-      <div class="title-block"><p>2026 秋季学期</p><h1>泛函分析(H)</h1><div>Functional Analysis</div></div>
+      <div class="title-block"><p>2026 秋季学期</p><h1>泛函分析(H)</h1><div lang="en">Functional Analysis</div></div>
       <nav aria-label="课程页面导航">
-        <a href="https://fuchow.github.io/">个人主页</a><a href="#announcements">课程公告</a><a href="#information">课程信息</a><a href="#schedule">课程安排</a><a href="#recitations">习题课</a><a href="#materials">课程资料</a>
+        <a href="https://fuchow.github.io/">个人主页</a>
+        <a href="#review">期末复习</a>
+        <a href="#schedule">作业解答</a><a href="#recitations">习题课</a>
+        
+        <a href="#information">课程信息</a><a href="#announcements">公告</a>
       </nav>
     </header>
-    <main>
-      <section class="intro"><p>欢迎访问泛函分析(H)课程主页。本页面用于发布课程公告、课程安排、作业答案与习题课讲义，内容将根据教学进度持续更新。</p><p class="intro-note">本页由课程数据自动生成；仅指定为公开版本的资料会出现在这里。</p></section>
-      <section class="content-section" aria-labelledby="announcements-heading">
-        <div class="section-title" id="announcements"><h2 id="announcements-heading">课程公告</h2><span>Announcements</span></div>
-        <ol class="notice-list">
-          <li class="important"><time datetime="2026-07-19">07/19</time><p>课程主页已建立.</p></li>
-          <li><time datetime="2026-07-19">说明</time><p>若发现问题, 可通过QQ或邮件联系本人.</p></li>
-        </ol>
+    <main id="materials" aria-label="课程资料">
+      <section id="review" class="review" aria-labelledby="review-title">
+    <h2 id="review-title"><a href="files/recitations/final/handout.pdf" aria-label="期末复习讲义">期末复习讲义</a> <small>PDF</small></h2>
+    <div><a href="files/recitations/final/handout.pdf#page=3" aria-label="常用基础知识">常用基础知识</a>
+<a href="files/recitations/final/handout.pdf#page=15" aria-label="基本做题技巧">基本做题技巧</a>
+<a href="files/recitations/final/handout.pdf#page=27" aria-label="十年真题解答">十年真题解答</a></div>
+  </section>
+      <section class="content-section" id="schedule" aria-labelledby="schedule-heading">
+        <div class="section-title"><h2 id="schedule-heading">课程内容与作业</h2><span lang="en">Weekly assignments</span></div>
+        <table aria-label="每周作业解答">
+          <thead><tr><th>周次</th><th>主题与教材题号</th><th>作业 PDF</th></tr></thead>
+          <tbody><tr>
+      <th scope="row">第 1 周</th>
+      <td>压缩映射原理、度量空间的完备化与列紧性<small class="exercises">1.1.2、1.1.7、1.2.1、1.2.4、1.3.6</small></td>
+      <td><a href="files/homework/hw01/solutions.pdf#page=3" aria-label="第 1 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 2 周</th>
+      <td>列紧性与不动点、Arzelà–Ascoli 定理、Banach 空间<small class="exercises">1.3.8、1.3.9、1.4.3、1.4.7</small></td>
+      <td><a href="files/homework/hw02/solutions.pdf#page=3" aria-label="第 2 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 3 周</th>
+      <td>凸集与 Minkowski 泛函、Schauder 不动点定理<small class="exercises">1.5.1、1.5.2、1.5.4、1.5.6</small></td>
+      <td><a href="files/homework/hw03/solutions.pdf#page=3" aria-label="第 3 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 4 周</th>
+      <td>Hilbert 空间、正交补、完备正交系与投影定理<small class="exercises">1.6.4、1.6.5、1.6.7、1.6.9、1.6.16、1.6.17</small></td>
+      <td><a href="files/homework/hw04/solutions.pdf#page=3" aria-label="第 4 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 5 周</th>
+      <td>有界线性泛函、正交投影、开映射与逆算子<small class="exercises">2.1.7、2.1.8、2.2.1、2.2.5、2.3.1–2.3.3</small></td>
+      <td><a href="files/homework/hw05/solutions.pdf#page=12" aria-label="第 5 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 6 周</th>
+      <td>闭算子与闭值域、范数等价、ℓ¹ 的对偶与 Hahn–Banach 延拓<small class="exercises">2.3.4、2.3.5、2.3.9、2.3.12、2.4.1</small></td>
+      <td><a href="files/homework/hw06/solutions.pdf#page=3" aria-label="第 6 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 7 周</th>
+      <td>次线性泛函、Hahn–Banach 延拓与凸集分离<small class="exercises">2.4.2、2.4.6、2.4.7、2.4.9、2.4.13</small></td>
+      <td><a href="files/homework/hw07/solutions.pdf#page=3" aria-label="第 7 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 8 周</th>
+      <td>次微分、序列空间的对偶、伴随算子与弱收敛<small class="exercises">2.4.18、2.5.1–2.5.3、2.5.8–2.5.10、2.5.18</small></td>
+      <td><a href="files/homework/hw08/solutions.pdf#page=3" aria-label="第 8 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 9 周</th>
+      <td>可逆算子的稳定性、特征向量与移位算子的谱<small class="exercises">2.6.1、2.6.2、2.6.4</small></td>
+      <td><a href="files/homework/hw09/solutions.pdf#page=3" aria-label="第 9 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 10 周</th>
+      <td>紧算子的可逆性、值域与弱收敛<small class="exercises">3.1.1–3.1.5</small></td>
+      <td><a href="files/homework/hw10/solutions.pdf#page=3" aria-label="第 10 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 11 周</th>
+      <td>紧嵌入、商空间与投影、紧扰动的核与值域<small class="exercises">3.1.6、3.1.9、3.1.11、3.2.2、3.2.3、3.2.5、3.2.6</small><small class="correction">原文末页的 3.3.1 题干不完整，未附该题解答。</small></td>
+      <td><a href="files/homework/hw11/solutions.pdf" aria-label="第 11 周作业解答">解答</a></td>
+    </tr>
+<tr>
+      <th scope="row">第 12 周</th>
+      <td>零链与值域链、对称算子、正算子与正交投影<small class="exercises">3.3.4、3.3.7、3.4.1、3.4.2、3.4.5</small></td>
+      <td><a href="files/homework/hw12/solutions.pdf#page=3" aria-label="第 12 周作业解答">解答</a></td>
+    </tr></tbody>
+        </table>
       </section>
-      <section class="content-section" aria-labelledby="information-heading">
-        <div class="section-title" id="information"><h2 id="information-heading">课程信息</h2><span>Course information</span></div>
-        <dl class="info-grid">
-          <div><dt>授课教师</dt><dd>黄文</dd></div>
+      <section class="content-section" id="recitations" aria-labelledby="recitations-heading">
+        <div class="section-title"><h2 id="recitations-heading">习题课</h2><span lang="en">Recitations</span></div>
+        <table aria-label="习题课讲义" class="recitations">
+          <thead><tr><th>专题</th><th>内容</th><th>讲义 PDF</th></tr></thead>
+          <tbody><tr>
+      <th scope="row">分析学选讲 I</th>
+      <td>不动点定理、局部凸空间与 Minkowski 泛函</td>
+      <td><a href="files/homework/hw05/solutions.pdf#page=17" aria-label="分析学选讲 I讲义">讲义</a><small>第 17 页</small></td>
+    </tr>
+<tr>
+      <th scope="row">分析学选讲 II</th>
+      <td>从弱紧性到时空强紧性、时间平均、振荡校正与正规形</td>
+      <td><a href="files/homework/hw07/solutions.pdf#page=6" aria-label="分析学选讲 II讲义">讲义</a><small>第 6 页</small></td>
+    </tr>
+<tr>
+      <th scope="row">分析学选讲 III</th>
+      <td>平均遍历与无理等分布、伪谱、谱测度与随机游走</td>
+      <td><a href="files/homework/hw10/solutions.pdf#page=5" aria-label="分析学选讲 III讲义">讲义</a><small>第 5 页</small></td>
+    </tr></tbody>
+        </table>
+      </section>
+      
+      <section class="content-section" id="information" aria-labelledby="information-heading">
+        <div class="section-title"><h2 id="information-heading">课程信息</h2><span lang="en">Course information</span></div>
+        <dl class="info-grid">          <div><dt>授课教师</dt><dd>黄文</dd></div>
           <div><dt>上课时间</dt><dd>2(3,4); 4(6,7)</dd></div>
           <div><dt>上课地点</dt><dd>2506</dd></div>
           <div><dt>课程助教</dt><dd>周芾</dd></div>
-          <div><dt>答疑 / 习题课</dt><dd>待定</dd></div>
           <div><dt>联系邮箱</dt><dd><a href="mailto:zf010309@mail.ustc.edu.cn">zf010309@mail.ustc.edu.cn</a></dd></div>
-          <div><dt>课程教材</dt><dd>泛函分析讲义(张恭庆, 林源渠)</dd></div>
-        </dl>
+          <div><dt>课程教材</dt><dd>泛函分析讲义(张恭庆, 林源渠)</dd></div></dl>
       </section>
-      <section class="content-section" aria-labelledby="schedule-heading">
-        <div class="section-title" id="schedule"><h2 id="schedule-heading">课程安排</h2><span>Course schedule</span></div>
-        <div class="prose-note"><p>课程内容与资料链接以本表为准。</p><p><strong>资料发布：</strong>题目和参考答案上传为正式公开文件后，本页会自动更新。</p></div>
-        <div class="table-wrap"><table aria-label="泛函分析(H)课程安排"><thead><tr><th>周次</th><th>课程内容</th><th>讲义</th><th>作业</th><th>答案</th></tr></thead><tbody>
-              <tr><td>1</td><td>Banach空间</td><td>待发布</td><td>HW 01</td><td>—</td></tr>
-        </tbody></table></div>
-      </section>
-      <section class="content-section" aria-labelledby="recitations-heading">
-        <div class="section-title" id="recitations"><h2 id="recitations-heading">习题课</h2><span>Recitation sessions</span></div>
-        <p class="section-copy">习题课将围绕核心定理、典型例题和常见错误展开；讲义在上传后自动公开。</p>
-        <div class="table-wrap"><table aria-label="泛函分析(H)习题课安排"><thead><tr><th>序号</th><th>时间</th><th>地点</th><th>内容</th><th>讲义</th></tr></thead><tbody>
-              <tr><td>01</td><td>待定</td><td>待定</td><td>赋范空间中的典型例题</td><td>待发布</td></tr>
-        </tbody></table></div>
-      </section>
-      <section class="content-section" aria-labelledby="materials-heading">
-        <div class="section-title" id="materials"><h2 id="materials-heading">课程资料</h2><span>Course materials</span></div>
-        <div class="resource-list">
-          <p class="resource-empty">目前尚无公开资料；新资料将在上传后自动出现在这里。</p>
-        </div>
+      <section class="content-section" id="announcements" aria-labelledby="announcements-heading">
+        <div class="section-title"><h2 id="announcements-heading">课程公告</h2><span lang="en">Announcements</span></div>
+        <ol class="notice-list">          <li class="important"><time datetime="2026-12-20">12/20</time><p>已补齐第 1–12 周作业资料、三次习题课讲义和期末复习讲义。</p></li>
+          <li><time datetime="2026-07-19">07/19</time><p>课程主页已建立。</p></li>
+          <li><span>说明</span><p>如发现讲义或解答中的笔误，欢迎通过 QQ 或邮件联系助教。</p></li></ol>
       </section>
     </main>
-    <footer><p>Functional Analysis · 2026</p><div><a href="https://fuchow.github.io/">个人主页</a><a href="mailto:zf010309@mail.ustc.edu.cn">联系助教</a><a href="#top">回到顶部 ↑</a></div></footer>
+    <footer><p>Functional Analysis · 2026 秋季学期</p><div>
+      <a href="mailto:zf010309@mail.ustc.edu.cn">联系助教</a><a href="#top">回到顶部</a>
+    </div></footer>
   </div>
 </body>
 </html>
